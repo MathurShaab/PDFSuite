@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PDF All Solution - Complete PDF toolkit: merge, split, compress, rotate, watermark, protect and more." />
+  <meta name="theme-color" content="#1a1a2e" />
+  <title>PDF All Solution</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- PDF-lib CDN (client-side PDF manipulation) -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+  <!-- jsPDF for image-to-PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="light-mode">
+
+  <!-- ========== NOTIFICATION TOAST ========== -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <div class="logo-text">
+          <span class="logo-title">PDF<strong>Suite</strong></span>
+          <span class="logo-sub">All Solutions, One Place</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#tools" class="nav-link">Tools</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+      <button id="darkToggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <span id="darkIcon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Your Complete<br /><span class="accent">PDF Toolkit</span></h1>
+      <p class="hero-desc">Merge, split, compress, protect, convert — everything you need, right in your browser. No uploads to servers. 100% private.</p>
+      <a href="#tools" class="cta-btn">Explore Tools ↓</a>
+    </div>
+    <div class="hero-shapes">
+      <div class="shape s1"></div>
+      <div class="shape s2"></div>
+      <div class="shape s3"></div>
+    </div>
+  </section>
+
+  <!-- ========== TOOLS GRID ========== -->
+  <section id="tools" class="tools-section">
+    <div class="section-header">
+      <h2>Pick a Tool</h2>
+      <p>Tap any card to get started instantly</p>
+    </div>
+    <div class="tools-grid">
+
+      <div class="tool-card" data-tool="scanner" tabindex="0" role="button" aria-label="PDF Scanner">
+        <div class="card-icon" style="--c:#f97316">📷</div>
+        <h3>PDF Scanner</h3>
+        <p>Upload images and convert them into a single PDF document.</p>
+        <span class="card-badge">Images → PDF</span>
+      </div>
+
+      <div class="tool-card" data-tool="merger" tabindex="0" role="button" aria-label="PDF Merger">
+        <div class="card-icon" style="--c:#8b5cf6">🔗</div>
+        <h3>Merge PDFs</h3>
+        <p>Combine multiple PDF files into one seamless document.</p>
+        <span class="card-badge">Combine</span>
+      </div>
+
+      <div class="tool-card" data-tool="splitter" tabindex="0" role="button" aria-label="PDF Splitter">
+        <div class="card-icon" style="--c:#06b6d4">✂️</div>
+        <h3>Split PDF</h3>
+        <p>Split a PDF into individual pages or custom ranges.</p>
+        <span class="card-badge">Divide</span>
+      </div>
+
+      <div class="tool-card" data-tool="extractor" tabindex="0" role="button" aria-label="Extract Pages">
+        <div class="card-icon" style="--c:#10b981">📄</div>
+        <h3>Extract Pages</h3>
+        <p>Pick specific pages from a PDF and save them as a new file.</p>
+        <span class="card-badge">Select Pages</span>
+      </div>
+
+      <div class="tool-card" data-tool="photos2pdf" tabindex="0" role="button" aria-label="Photos to PDF">
+        <div class="card-icon" style="--c:#f43f5e">🖼️</div>
+        <h3>Photos → PDF</h3>
+        <p>Turn multiple photos or images into a single PDF in one click.</p>
+        <span class="card-badge">Gallery</span>
+      </div>
+
+      <div class="tool-card" data-tool="compressor" tabindex="0" role="button" aria-label="Compress PDF">
+        <div class="card-icon" style="--c:#eab308">🗜️</div>
+        <h3>Compress PDF</h3>
+        <p>Reduce PDF file size while maintaining acceptable quality.</p>
+        <span class="card-badge">Shrink</span>
+      </div>
+
+      <div class="tool-card" data-tool="rotator" tabindex="0" role="button" aria-label="Rotate PDF">
+        <div class="card-icon" style="--c:#3b82f6">🔄</div>
+        <h3>Rotate PDF</h3>
+        <p>Rotate pages 90°, 180°, or 270° individually or all at once.</p>
+        <span class="card-badge">Orientation</span>
+      </div>
+
+      <div class="tool-card" data-tool="watermark" tabindex="0" role="button" aria-label="Add Watermark">
+        <div class="card-icon" style="--c:#ec4899">💧</div>
+        <h3>Add Watermark</h3>
+        <p>Stamp custom text watermarks on every page of your PDF.</p>
+        <span class="card-badge">Branding</span>
+      </div>
+
+      <div class="tool-card" data-tool="protect" tabindex="0" role="button" aria-label="Password Protect">
+        <div class="card-icon" style="--c:#14b8a6">🔒</div>
+        <h3>Protect PDF</h3>
+        <p>Add a password to restrict access to your sensitive PDFs.</p>
+        <span class="card-badge">Security</span>
+      </div>
+
+      <div class="tool-card" data-tool="unlock" tabindex="0" role="button" aria-label="Unlock PDF">
+        <div class="card-icon" style="--c:#a855f7">🔓</div>
+        <h3>Unlock PDF</h3>
+        <p>Remove the password from a PDF you own and have access to.</p>
+        <span class="card-badge">Remove Lock</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== MODAL OVERLAY ========== -->
+  <div id="modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <h2 id="modalTitle" class="modal-title"></h2>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="about-section">
+    <div class="about-inner">
+      <div class="about-text">
+        <h2>Why PDF Suite?</h2>
+        <ul class="about-list">
+          <li>✅ <strong>100% Client-side</strong> — files never leave your device</li>
+          <li>✅ <strong>No sign-up</strong> — open and use instantly</li>
+          <li>✅ <strong>Mobile-first</strong> — designed for phones & tablets</li>
+          <li>✅ <strong>Works offline</strong> — install as a PWA app</li>
+          <li>✅ <strong>Open & free</strong> — no hidden fees</li>
+        </ul>
+      </div>
+      <div class="about-stats">
+        <div class="stat"><span>10</span><small>Tools</small></div>
+        <div class="stat"><span>0</span><small>Server Uploads</small></div>
+        <div class="stat"><span>∞</span><small>Files</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon">⬡</span> PDF<strong>Suite</strong>
+      </div>
+      <p class="footer-credit">Developed with ❤️ by <strong>Jatin Mathur</strong></p>
+      <p class="footer-note">All processing happens in your browser. Your files are private and secure.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

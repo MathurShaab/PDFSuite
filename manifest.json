@@ -1,0 +1,40 @@
+{
+  "name": "PDF Suite — All Solutions at One Place",
+  "short_name": "PDF Suite",
+  "description": "Complete PDF toolkit: merge, split, compress, rotate, watermark, protect and more — 100% in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#5b21b6",
+  "orientation": "portrait",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Merge PDFs",
+      "short_name": "Merge",
+      "url": "/?tool=merger",
+      "description": "Merge multiple PDF files"
+    },
+    {
+      "name": "Split PDF",
+      "short_name": "Split",
+      "url": "/?tool=splitter",
+      "description": "Split a PDF into parts"
+    }
+  ]
+}
